@@ -531,6 +531,14 @@ dmod_dmvsi_api(1.0, dmvsi_font_t, _font, ( dmvsi_doc_t doc, const char* file, ui
 /** @brief Metrics of a font. @return 0, -EINVAL */
 dmod_dmvsi_api(1.0, int, _font_info, ( dmvsi_font_t font, dmvsi_font_info_t* info ));
 
+/**
+ * @brief The metrics of a line of a font as browsers lay text out (CSS line-height: normal): the ascent, the descent and the
+ *        line gap of the font (hhea), each rounded to a whole pixel - normal is their sum, the baseline the ascent below its top.
+ *        (dmvsi_font_info's ascent and descent are rounded up: the room of the glyphs, not the line.)
+ * @return 0, -EINVAL
+ */
+dmod_dmvsi_api(1.0, int, _font_line, ( dmvsi_font_t font, int32_t* ascent, int32_t* descent, int32_t* line_gap ));
+
 /** @brief Whether the font has a glyph for the codepoint (the built-in font: printable ASCII). */
 dmod_dmvsi_api(1.0, bool, _font_has, ( dmvsi_font_t font, uint32_t codepoint ));
 

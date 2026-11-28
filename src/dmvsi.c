@@ -223,6 +223,11 @@ dmod_dmvsi_api_declaration(1.0, int, _font_info, ( dmvsi_font_t font, dmvsi_font
     return (font != NULL && info != NULL) ? font_info(font, info) : -EINVAL;
 }
 
+dmod_dmvsi_api_declaration(1.0, int, _font_line, ( dmvsi_font_t font, int32_t* ascent, int32_t* descent, int32_t* line_gap ))
+{
+    return (font != NULL && ascent != NULL && descent != NULL && line_gap != NULL) ? font_line(font, ascent, descent, line_gap) : -EINVAL;
+}
+
 dmod_dmvsi_api_declaration(1.0, bool, _font_has, ( dmvsi_font_t font, uint32_t codepoint ))
 {
     return font != NULL && font_has(font, codepoint);
