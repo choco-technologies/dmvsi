@@ -38,6 +38,12 @@ static int32_t iceil(double x)
     return ((double)i < x) ? i + 1 : i;
 }
 
+/* Rounded to the nearest (halves away from zero) - no libm */
+static int32_t iround(double x)
+{
+    return (x >= 0.0) ? (int32_t)(x + 0.5) : -(int32_t)(-x + 0.5);
+}
+
 /* ---- Reading the file ---- */
 
 static bool read_at(void* f, uint32_t offset, void* buffer, size_t size)
@@ -160,6 +166,7 @@ static int face_load(face_t* face)
     {
         face->ascender = (int16_t)rd16(hhea + 4);
         face->descender = (int16_t)rd16(hhea + 6);
+        face->line_gap = (int16_t)rd16(hhea + 8);
         face->hmetrics = rd16(hhea + 34);
     }
     Dmod_Free(hhea);
@@ -322,17 +329,30 @@ dmvsi_font_t font_get(dmvsi_doc_t doc, const char* file, uint16_t size, int32_t 
         font->scale = (float)size / (float)face->units_per_em;
         font->ascent = iceil((double)face->ascender * font->scale);
         font->descent = iceil(-(double)face->descender * font->scale);
+        font->line_ascent = iround((double)face->ascender * font->scale);
+        font->line_descent = iround(-(double)face->descender * font->scale);
+        font->line_gap = iround((double)face->line_gap * font->scale);
     }
     else
     {
         font->ascent = (int32_t)((size * BUILTIN_ASCENT + 99U) / 100U);
         font->descent = (int32_t)((size * BUILTIN_DESCENT + 99U) / 100U);
+        font->line_ascent = font->ascent;
+        font->line_descent = font->descent;
     }
     if (last == NULL)
         doc->fonts = font;
     else
         last->next = font;             /* In the order they were made */
     return font;
+}
+
+int font_line(dmvsi_font_t font, int32_t* ascent, int32_t* descent, int32_t* line_gap)
+{
+    *ascent = font->line_ascent;
+    *descent = font->line_descent;
+    *line_gap = font->line_gap;
+    return 0;
 }
 
 int font_info(dmvsi_font_t font, dmvsi_font_info_t* info)

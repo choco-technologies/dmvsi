@@ -12,6 +12,7 @@ struct face
     uint16_t        units_per_em;
     int16_t         ascender;           /* hhea */
     int16_t         descender;
+    int16_t         line_gap;           /* hhea */
     uint16_t        hmetrics;           /* Glyphs with their own advance */
     uint8_t*        hmtx;
     uint32_t        hmtx_size;
@@ -28,6 +29,9 @@ struct dmvsi_font
     int32_t         tracking;
     int32_t         ascent;
     int32_t         descent;
+    int32_t         line_ascent;        /* A line's metrics as browsers have them: each rounded */
+    int32_t         line_descent;
+    int32_t         line_gap;
     float           scale;              /* Pixels per font unit */
     uint32_t*       chars;              /* Used, increasing */
     uint32_t        char_count;
@@ -113,6 +117,7 @@ char*           copy_string(const char* s, size_t length);
 /* font.c */
 dmvsi_font_t    font_get(dmvsi_doc_t doc, const char* file, uint16_t size, int32_t tracking, int* status);
 int             font_info(dmvsi_font_t font, dmvsi_font_info_t* info);
+int             font_line(dmvsi_font_t font, int32_t* ascent, int32_t* descent, int32_t* line_gap);
 bool            font_has(dmvsi_font_t font, uint32_t c);
 bool            font_char(dmvsi_font_t font, uint32_t index, uint32_t* c);
 int32_t         text_width(dmvsi_font_t font, const char* text, size_t length);
