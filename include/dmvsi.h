@@ -202,6 +202,7 @@ typedef struct
 #define DMVSI_NODE_SHADOW       3u      /**< A blurred shadow of a rectangle */
 #define DMVSI_NODE_TEXT         4u      /**< A line of text */
 #define DMVSI_NODE_IMAGE        5u      /**< An image file */
+#define DMVSI_NODE_BACKDROP     6u      /**< A filter on the previously painted backdrop */
 
 #define DMVSI_GROUP_CLIP        0x01u   /**< What is in the group is clipped to its rectangle */
 
@@ -297,6 +298,14 @@ typedef struct
                                          (its size, blur, cut); `path` is the image it starts with */
 } dmvsi_image_t;
 
+/** Blur the rendered backdrop inside rect before drawing the element. */
+typedef struct
+{
+    dmvsi_rect_t    rect;
+    dmvsi_unit_t    sigma;
+    dmvsi_unit_t    radius;
+} dmvsi_backdrop_t;
+
 /** A node of a document, as the writer reads it (dmvsi_root()). */
 typedef struct dmvsi_node dmvsi_node_t;
 struct dmvsi_node
@@ -312,6 +321,7 @@ struct dmvsi_node
         dmvsi_shadow_t  shadow;
         dmvsi_text_t    text;       /**< `text` is the document's copy */
         dmvsi_image_t   image;      /**< `path` is the document's copy */
+        dmvsi_backdrop_t backdrop;
     } u;
     dmvsi_rect_t        bounds;     /**< What the node paints (a shadow: all of its blur), as a whole */
     dmvsi_var_t         bind[DMVSI_BIND_COUNT];     /**< A group: the variables it is bound to (0: none) */
@@ -411,6 +421,9 @@ dmod_dmvsi_api(1.0, int, _add_text, ( dmvsi_doc_t doc, const dmvsi_text_t* text 
 
 /** @brief Add an image (its path copied). @return 0, -ENOMEM, -EINVAL */
 dmod_dmvsi_api(1.0, int, _add_image, ( dmvsi_doc_t doc, const dmvsi_image_t* image ));
+
+/** Add a blur of what preceding nodes have drawn. */
+dmod_dmvsi_api(1.0, int, _add_backdrop, ( dmvsi_doc_t doc, const dmvsi_backdrop_t* backdrop ));
 
 /* ---- API - behaviour ---- */
 

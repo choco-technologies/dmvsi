@@ -254,6 +254,17 @@ int doc_add(dmvsi_doc_t doc, uint8_t kind, const void* shape)
             n->pub.bounds = b;
             break;
         }
+        case DMVSI_NODE_BACKDROP:
+        {
+            const dmvsi_backdrop_t* backdrop = shape;
+            if (rect_empty(&backdrop->rect) || backdrop->sigma <= 0 || backdrop->radius < 0)
+                return -EINVAL;
+            if ((n = new_node(doc, kind, 0)) == NULL)
+                return -ENOMEM;
+            n->pub.u.backdrop = *backdrop;
+            n->pub.bounds = backdrop->rect;
+            break;
+        }
         case DMVSI_NODE_IMAGE:
         {
             const dmvsi_image_t* im = shape;
