@@ -205,6 +205,11 @@ dmod_dmvsi_api_declaration(1.0, int, _add_image, ( dmvsi_doc_t doc, const dmvsi_
     return doc_valid(doc) ? doc_add(doc, DMVSI_NODE_IMAGE, image) : -EINVAL;
 }
 
+dmod_dmvsi_api_declaration(1.0, int, _add_backdrop, ( dmvsi_doc_t doc, const dmvsi_backdrop_t* backdrop ))
+{
+    return doc_valid(doc) ? doc_add(doc, DMVSI_NODE_BACKDROP, backdrop) : -EINVAL;
+}
+
 dmod_dmvsi_api_declaration(1.0, dmvsi_font_t, _font, ( dmvsi_doc_t doc, const char* file, uint16_t size, int32_t tracking, int* status ))
 {
     int ignored;
