@@ -329,6 +329,7 @@ struct dmvsi_node
     dmvsi_handler_t     scrolled;   /**< A group that scrolls: run when it was scrolled (0: none) - DMVSI_VAR_SCROLL_Y and DMVSI_VAR_SCROLL_X are where */
     dmvsi_var_t         show_var[DMVSI_MAX_SHOW];   /**< A group: shown only while each var == show_value (0: no condition) */
     int32_t             show_value[DMVSI_MAX_SHOW];
+    dmvsi_handler_t     long_press; /**< A group: run when a contact is held (0: none) */
 };
 
 /* ---- Options ---- */
@@ -509,6 +510,9 @@ dmod_dmvsi_api(1.0, bool, _change_at, ( dmvsi_doc_t doc, uint32_t index, dmvsi_v
 
 /** @brief Run a handler when the innermost open group is clicked. @return 0, -EINVAL */
 dmod_dmvsi_api(1.0, int, _on_click, ( dmvsi_doc_t doc, dmvsi_handler_t handler ));
+
+/** @brief Run a handler when a contact is held on the innermost open group. @return 0, -EINVAL */
+dmod_dmvsi_api(1.0, int, _on_long, ( dmvsi_doc_t doc, dmvsi_handler_t handler ));
 
 /**
  * @brief Run a handler when the innermost open group - one that scrolls - was

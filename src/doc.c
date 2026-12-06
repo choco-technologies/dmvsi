@@ -576,6 +576,15 @@ int doc_on_click(dmvsi_doc_t doc, dmvsi_handler_t handler)
     return 0;
 }
 
+int doc_on_long(dmvsi_doc_t doc, dmvsi_handler_t handler)
+{
+    node_t* g = doc->current;
+    if (g == NULL || g == doc->root || handler == 0 || handler > doc->handler_count)
+        return -EINVAL;
+    g->pub.long_press = handler;
+    return 0;
+}
+
 int doc_on_scroll(dmvsi_doc_t doc, dmvsi_handler_t handler)
 {
     node_t* g = doc->current;
